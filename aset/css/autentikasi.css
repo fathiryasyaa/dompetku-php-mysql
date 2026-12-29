@@ -1,0 +1,116 @@
+/* Layout split-screen untuk halaman login dan registrasi */
+.split-auth-body {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Kolom kiri berisi gambar latar dan judul aplikasi */
+.login-visual {
+    flex: 1;
+    background:
+        linear-gradient(to top right, rgba(14, 19, 26, 0.92), rgba(15, 23, 42, 0.6)),
+        url('../gambar/bg-keuangan.jpg') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 44px 48px;
+}
+
+.login-visual-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.login-visual-copy h2 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.login-visual-copy p {
+    color: rgba(241, 245, 249, 0.86);
+    max-width: 430px;
+}
+
+/* Kolom kanan berisi form masuk atau daftar */
+.login-panel {
+    width: 430px;
+    flex-shrink: 0;
+    background-color: var(--bg-panel);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 36px;
+}
+
+.login-mobile-brand {
+    display: none;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 16px;
+}
+
+.login-mobile-brand .brand-title {
+    color: var(--teks-utama);
+}
+
+.login-panel-header {
+    margin-bottom: 24px;
+}
+
+.login-eyebrow {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--aksen-teks);
+    margin-bottom: 6px;
+}
+
+.login-panel-header h1 {
+    font-size: 1.65rem;
+    margin-bottom: 6px;
+}
+
+.login-panel-header p {
+    color: var(--teks-redup);
+    font-size: 0.9rem;
+}
+
+.auth-footer {
+    margin-top: 20px;
+    text-align: center;
+    color: var(--teks-redup);
+    font-size: 0.9rem;
+}
+
+/* Tampilan satu kolom di layar tablet atau HP */
+@media (max-width: 820px) {
+    .split-auth-body {
+        flex-direction: column;
+    }
+
+    .login-visual {
+        display: none;
+    }
+
+    .login-mobile-brand {
+        display: flex;
+    }
+
+    .login-panel {
+        width: 100%;
+        min-height: 100vh;
+        border-left: none;
+        padding: 30px 22px;
+    }
+}

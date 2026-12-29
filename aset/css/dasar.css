@@ -1,0 +1,299 @@
+/* Variabel warna tema gelap dan ukuran dasar */
+:root {
+    color-scheme: dark;
+    --bg-utama: #0e131a;
+    --bg-panel: #161d27;
+    --bg-topbar: rgba(18, 24, 33, 0.94);
+    --bg-input: #1e2734;
+    --bg-hover: #253040;
+    --bg-table-head: #121821;
+    --border: #2d394b;
+    --teks-utama: #f1f5f9;
+    --teks-redup: #b6c3d4;
+    --teks-sub: #8b9cb3;
+    --teks-masuk: #34d399;
+    --teks-keluar: #f87171;
+    --aksen: #0369a1;
+    --aksen-hover: #075985;
+    --aksen-teks: #38bdf8;
+    --aksen-lembut: rgba(14, 165, 233, 0.14);
+    --sukses-bg: rgba(16, 185, 129, 0.14);
+    --sukses-border: rgba(16, 185, 129, 0.4);
+    --sukses-teks: #6ee7b7;
+    --gagal-bg: rgba(239, 68, 68, 0.14);
+    --gagal-border: rgba(239, 68, 68, 0.42);
+    --gagal-teks: #fca5a5;
+    --bayangan: 0 4px 16px rgba(0, 0, 0, 0.22);
+    --radius: 10px;
+}
+
+/* Reset ukuran elemen dan jarak awal */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-utama);
+    color: var(--teks-utama);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--aksen-teks);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Gaya tombol umum */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover {
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--aksen);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--aksen-hover);
+}
+
+.btn-secondary {
+    background-color: var(--bg-input);
+    border-color: var(--border);
+    color: var(--teks-utama);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-hover);
+}
+
+.btn-danger {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+.btn-full {
+    width: 100%;
+    padding: 11px 16px;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.82rem;
+}
+
+/* Kotak notifikasi sukses dan gagal */
+.alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    border: 1px solid;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.alert-close {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.alert-sukses {
+    background-color: var(--sukses-bg);
+    border-color: var(--sukses-border);
+    color: var(--sukses-teks);
+}
+
+.alert-gagal {
+    background-color: var(--gagal-bg);
+    border-color: var(--gagal-border);
+    color: var(--gagal-teks);
+}
+
+/* Tata letak form dan kolom input */
+.form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group-full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--teks-redup);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="date"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-input);
+    color: var(--teks-utama);
+    font-size: 0.92rem;
+    font-family: inherit;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--aksen-teks);
+    outline-offset: 1px;
+}
+
+.input-password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-password-wrap input {
+    padding-right: 70px;
+}
+
+.btn-toggle-sandi {
+    position: absolute;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: var(--teks-redup);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.input-manual {
+    margin-top: 6px;
+}
+
+.nominal-input-wrap {
+    display: flex;
+    align-items: stretch;
+}
+
+.nominal-prefix {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+    background-color: var(--bg-table-head);
+    border: 1px solid var(--border);
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    color: var(--teks-redup);
+    font-weight: 700;
+}
+
+.nominal-input-wrap input {
+    border-radius: 0 8px 8px 0;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+/* Modal konfirmasi hapus custom */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(6, 10, 16, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 999;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.modal-box h3 {
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    color: var(--teks-redup);
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+@media (max-width: 760px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

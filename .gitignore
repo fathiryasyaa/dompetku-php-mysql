@@ -1,0 +1,13 @@
+# File sistem operasi
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Konfigurasi editor lokal
+.vscode/
+.idea/
+
+# File log dan sementara
+*.log
+*.tmp
+*.bak
