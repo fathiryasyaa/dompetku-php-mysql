@@ -19,7 +19,7 @@ Aplikasi web CRUD catatan keuangan pribadi berbasis **PHP Prosedural (`mysqli`)*
 ## Fitur Utama
 
 - **Autentikasi & Multi-Akun:** Registrasi, login, logout, dan ganti kata sandi di halaman Profil menggunakan `$_SESSION`, `password_hash()`, dan `password_verify()`. Setiap transaksi dan kategori terisolasi berdasarkan `user_id`.
-- **Dashboard Ringkasan:** Menampilkan sisa saldo, total pemasukan, total pengeluaran, jumlah transaksi, serta bar persentase perbandingan arus kas.
+- **Dashboard Ringkasan:** Menampilkan sisa saldo, total pemasukan, total pengeluaran, jumlah transaksi, dan juga bar persentase perbandingan arus kas.
 - **CRUD Transaksi:**
   - **Create (`tambah.php`):** Tambah pemasukan atau pengeluaran dengan pengisian kode transaksi otomatis (`TRX-xxx`) serta pilihan kategori dari dropdown maupun ketik manual (`Lainnya`).
   - **Read (`dashboard.php`):** Daftar riwayat transaksi dengan pencarian kata kunci (kode/keterangan), filter jenis dan kategori, pengurutan, serta pagination (8 data per halaman).
